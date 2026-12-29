@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tuttilabs: websites that show how your product works</title>
+<meta name="claude:search" content="A scroll-driven 3D demo for Tuttilabs. A dense paragraph of jargon breaks apart in depth and reassembles into glass cards, then a finished launch page. Cobalt, off-white and yellow with large typography.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--paper:#f7f7f2;--ink:#101828;--blue:#1f3be0;--sun:#ffd23f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#101828;--ink:#f7f7f2;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#101828;--ink:#f7f7f2;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif}
+.end{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:7vw;gap:32px}
+h1{font-size:clamp(3rem,10vw,9.5rem);line-height:.92;letter-spacing:-.04em;font-weight:800;max-width:11ch;transform-style:preserve-3d;text-shadow:1px 1px 0 var(--blue),2px 2px 0 var(--blue),3px 3px 0 var(--blue),4px 4px 0 var(--blue),5px 5px 0 var(--blue),14px 18px 30px #1f3be040}
+a{color:inherit;font-size:1.15rem}
+.btn{align-self:flex-start;background:var(--sun);color:#101828;padding:18px 28px;border-radius:99px;text-decoration:none;font-weight:800}
+#story{height:600vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1100px;background:radial-gradient(90% 70% at 50% 35%,#4a66ff,#1f3be0 50%,#0b1666);color:#fff}
+#world,#para,.w,.card,#floor,#frame{transform-style:preserve-3d}
+#world{position:absolute;inset:0}#para,#floor,#frame,.dot,.w{pointer-events:none}
+#para{position:absolute;left:50%;top:50%;width:min(880px,88vw);transform:translate(-50%,-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:.1em .28em;font-size:clamp(24px,4.2vw,54px);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.w{display:inline-block;will-change:transform}
+.card,#frame,#floor,.dot{position:absolute;left:50%;top:50%}
+.card{cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left}
+.card i{position:absolute;inset:0;border-radius:22px;background:#8fa2ff55;border:1px solid #ffffff40}
+.face{position:absolute;inset:0;border-radius:22px;border:1px solid #ffffff90;background:linear-gradient(145deg,#ffffff55,#ffffff14 45%,#ffffff2a);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 #fff8,0 40px 60px #00083a66;padding:52px 16px 14px;display:flex;flex-direction:column;justify-content:center;gap:9px;font-size:13px}
+.solid .face{background:#fff;color:#101828;border-color:#dfe3f5;box-shadow:0 8px 20px #10182820}
+.solid i{opacity:0}
+.bar{height:7px;border-radius:9px;background:currentColor;opacity:.35}
+.stamp{align-self:center;border:4px solid var(--sun);border-radius:10px;padding:2px 12px;font-size:26px;font-weight:800;transform:rotate(-9deg)}
+.solid .stamp{border-color:#1f3be0;color:#1f3be0}
+#frame{background:#f7f7f2;color:#101828;border-radius:24px;box-shadow:0 50px 100px #00062e88,inset 0 0 0 8px #ffffffaa;text-align:center;padding:48px 20px}
+#frame h2{font-size:clamp(28px,4.4vw,58px);letter-spacing:-.035em;line-height:1}
+#frame span{display:inline-block;margin-top:14px;background:var(--sun);padding:9px 20px;border-radius:99px;font-weight:800}
+#floor{width:2400px;height:1600px;margin:-800px 0 0 -1200px;background:repeating-linear-gradient(90deg,#ffffff30 0 1px,transparent 1px 90px),repeating-linear-gradient(#ffffff30 0 1px,transparent 1px 90px);-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent)}
+.dot{width:5px;height:5px;border-radius:9px;background:#fff}
+#cap{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;padding:12px 22px;border-radius:99px;background:#0b166666;border:1px solid #ffffff55;backdrop-filter:blur(18px) saturate(140%)}
+#ex{position:absolute;top:16px;left:18px;font-size:13px;opacity:.8}
+</style>
+</head>
+<body>
+<section class="end" id="hero">
+<h1>Websites that show how your product works.</h1>
+<a href="#story">Scroll to untangle</a>
+</section>
+<section id="story">
+<div id="stage">
+<div id="world"><div id="floor"></div><div id="frame"><h2>Orders in.<br>Invoices out.</h2><span>Start free</span></div><p id="para"></p></div>
+<div id="ex">Example product</div>
+<div id="cap" aria-live="polite"></div>
+</div>
+</section>
+<section class="end">
+<h1>Show us your product.</h1>
+<a class="btn" href="mailto:dev@tuttilabs.xyz">Email dev@tuttilabs.xyz</a>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),world=$('#world'),para=$('#para'),stage=$('#stage'),story=$('#story'),frame=$('#frame'),floor=$('#floor'),cap=$('#cap');
+const text="Our AI-native orchestration layer unifies fragmented order-to-cash workflows by checking every Order and issuing each Invoice until it is Paid after one automated Check.";
+const keys=['Order','Check','Invoice','Paid'];
+let n=0;const rnd=()=>{const x=Math.sin(++n*91.7)*43758.5;return x-Math.floor(x)};
+const words=text.split(' ').map(t=>{const s=document.createElement('span');s.className='w';const c=t.replace('.','');s.textContent=c;para.append(s);return{s,k:keys.indexOf(c),x:rnd()-.5,y:rnd()-.5,z:rnd(),r:rnd()-.5}});
+const bar=w=>`<div class="bar" style="width:${w}%"></div>`;
+const bodies=[`Order #1042${bar(90)}${bar(60)}`,'✓ Stock<br>✓ Address<br>✓ Price',`${bar(80)}${bar(65)}<b>Total US$480</b>`,'<div class="stamp">PAID</div>'];
+const notes=['An order arrives.','Stock, address and price are checked.','The invoice is created and sent.','Payment is matched to the invoice.'];
+let picked='';
+const cards=bodies.map((b,i)=>{const c=document.createElement('button');c.className='card';c.setAttribute('aria-label',keys[i]+': '+notes[i]);c.innerHTML=[12,9,6,3].map(z=>`<i style="transform:translateZ(-${z}px)"></i>`).join('')+`<div class="face">${b}</div>`;c.onclick=()=>picked=notes[i];world.append(c);return c});
+const dots=Array.from({length:44},()=>{const d=document.createElement('div');d.className='dot';world.prepend(d);return{d,x:(rnd()-.5)*1600,y:(rnd()-.5)*1000,z:rnd()*900-700}});
+let W,H,small,cw,ch,fw,fh;
+function size(){W=stage.clientWidth;H=stage.clientHeight;small=W<760;cw=small?140:200;ch=small?140:180;fw=Math.min(W-20,920);fh=Math.min(H-110,580);
+cards.forEach(c=>Object.assign(c.style,{width:cw+'px',height:ch+'px',margin:`${-ch/2}px 0 0 ${-cw/2}px`}));
+Object.assign(frame.style,{width:fw+'px',height:fh+'px',margin:`${-fh/2}px 0 0 ${-fw/2}px`});
+words.forEach(o=>{o.nx=o.s.offsetLeft+o.s.offsetWidth/2-para.offsetWidth/2;o.ny=o.s.offsetTop+o.s.offsetHeight/2-para.offsetHeight/2});
+}
+const clamp=v=>Math.max(0,Math.min(1,v)),seg=(p,a,b)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t)},mix=(a,b,t)=>a+(b-a)*t;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(still)story.style.height='100vh';
+let p=0,mx=0,my=0,px=0,py=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const lenis=!still&&window.Lenis?new Lenis({lerp:.09}):null;
+document.querySelector('a[href="#story"]').onclick=e=>{e.preventDefault();const y=story.offsetTop+(still?0:(story.offsetHeight-H)*.3);lenis?lenis.scrollTo(y,{duration:2.5}):scrollTo({top:y,behavior:still?'auto':'smooth'})};
+function frameLoop(t){
+lenis&&lenis.raf(t);
+const goal=still?1:clamp(-story.getBoundingClientRect().top/(story.offsetHeight-H));
+p+=(goal-p)*(still?1:.1);px+=(mx-px)*.06;py+=(my-py)*.06;
+if(!still)$('#hero h1').style.transform=`perspective(900px) rotateY(${px*10}deg) rotateX(${-py*8}deg)`;
+const boom=seg(p,.08,.34),build=seg(p,.36,.55),flat=seg(p,.72,.88),live=still?0:1-flat;
+const ry=(mix(0,26,boom)-58*seg(p,.34,.7))*(1-flat)*(small?.5:1)+px*14*live;
+const rx=(14*boom)*(1-flat)-py*9*live;
+world.style.transform=`translateZ(${mix(0,-120,boom)*(1-flat)}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+const pos=cards.map((c,i)=>{const t=seg(p,.34+i*.035,.56+i*.035);
+const gx=small?(i%2-.5)*(cw+14):(i-1.5)*(cw+34),gy=small?(i<2?-1:1)*(ch/2+9)+20:30;
+const fx=small?(i%2-.5)*(cw+10):(i-1.5)*Math.min(cw+10,(fw-40)/4),fy=small?(i<2?fh/2-ch*1.5-30:fh/2-ch/2-18):fh/2-ch/2-30;
+const s=mix(1,Math.min(1,(fw-60)/(small?2:4)/cw),flat);
+const x=mix(gx,fx,flat),y=mix(mix(420,gy,t),fy,flat),z=mix(mix(-1100,(i-1.5)*(small?30:90),t),30,flat);
+c.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateY(${(1-t)*110-14*t*(1-flat)}deg) scale(${s})`;
+c.style.opacity=seg(p,.34+i*.035,.4+i*.035);c.style.pointerEvents=t>.9?'auto':'none';c.tabIndex=t>.9?0:-1;c.classList.toggle('solid',flat>.5);
+return{x,y,z,s}});
+words.forEach(o=>{let x=o.x*W*1.1*boom,y=o.y*H*.9*boom,z=mix(0,o.z*900-600,boom),r=o.r*120*boom,s=1,op=1,col='#fff';
+if(o.k<0){const fly=seg(p,.26+o.z*.08,.46+o.z*.08);z+=fly*1500;op=1-seg(fly,.3,.9);o.s.style.filter=`blur(${Math.abs(z)/220*boom}px)`}
+else{const c=pos[o.k],small2=(small?20:28)/parseFloat(getComputedStyle(para).fontSize);
+x=mix(x,c.x-o.nx,build);y=mix(y,c.y-(ch/2-28)*c.s-o.ny,build);z=mix(z,c.z+16,build);r*=1-build;s=mix(mix(1,1.5,boom),small2*c.s,build);col=flat>.5?'#1f3be0':p>.14?'#ffd23f':'#fff'}
+o.s.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateY(${r}deg) rotateZ(${r*.3}deg) scale(${s})`;o.s.style.opacity=op;o.s.style.color=col});
+frame.style.transform=`translate3d(0,${(1-flat)*H}px,-10px) rotateX(${(1-flat)*65}deg)`;frame.style.opacity=flat;
+floor.style.transform=`translate3d(0,${H*.33}px,-200px) rotateX(90deg)`;floor.style.opacity=boom*(1-flat);
+dots.forEach(o=>{o.d.style.transform=`translate3d(${o.x}px,${o.y-p*300}px,${o.z+p*500}px)`;o.d.style.opacity=boom*(1-flat)*.7});
+if(p<.34||flat>.5)picked='';
+cap.textContent=picked||(p<.14?'This is how many products get explained.':p<.38?'Keep what matters.':p<.72?'Now show how it connects. Tap a card.':'Same product. Now people get it.');
+requestAnimationFrame(frameLoop)}
+document.fonts.ready.then(()=>{size();addEventListener('resize',size);requestAnimationFrame(frameLoop)});
+</script>
+</body>
+</html>
